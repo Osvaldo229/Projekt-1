@@ -2,7 +2,7 @@
 '''
 FILNAMN.PY: Beskrivning av fil/program
 
-__author__  = "Anne Onym"
+__author__  = "Osvaldo Perez Torres"
 __version__ = "1.0.0"
 __email__   = "osvaldo.pereztorres@elev.ga.dbgy.se"
 '''
@@ -16,26 +16,32 @@ DEFAULT = '\033[0m'
 BOLD = '\033[1m'
 UNDERLINE = '\033[4m'
 
+
 import random
-print(f"{BLUE}Välkommen till gissa talet!{DEFAULT}")
-forsok = 7
-tal = random.randint(1, 100)
-gissning = 0
 
-while forsok > 0 and gissning != tal:
-    gissning = int(input("Gissa ett tal (1-100): "))
-    forsok = forsok - 1
+print(f"{GREEN}Välkommen till gissa talet!{DEFAULT}")
 
-if gissning == tal:
-    print(f"{GREEN}Rätt gissat!{DEFAULT}")
-elif gissning < tal:
-    print(f"{RED}För lågt!{DEFAULT}")
-else:
-    print(f"{RED}För högt!{DEFAULT}")
+spela_igen = "Y"
 
-if forsok == 0 and gissning != tal:
-    print(f"{RED}Slut på försök! Talet var {tal}.{DEFAULT}")
+while spela_igen.upper() == "Y":
+    forsok = 7
+    tal = random.randint(1, 100)
+    gissning = 0
 
+    while forsok > 0 and gissning != tal:
+        gissning = int(input("Gissa ett tal (1-100): "))
+        forsok = forsok - 1
 
+        if gissning == tal:
+            print(f"{GREEN}Rätt gissat, bra!{DEFAULT}")
+        elif gissning < tal:
+            print(f"{RED}Fel! För lågt!{DEFAULT}")
+        else:
+            print(f"{RED}Fel! För högt!{DEFAULT}")
 
+        print(f"{YELLOW}Du har {forsok} försök kvar.{DEFAULT}")
 
+    if forsok == 0 and gissning != tal:
+        print(f"{RED}Slut på försök! Talet var {tal}.{DEFAULT}")
+
+    spela_igen = input("Vill du köra om? (Y/N): ")
