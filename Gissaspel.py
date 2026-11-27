@@ -21,27 +21,32 @@ import random
 
 print(f"{GREEN}Välkommen till gissa talet!{DEFAULT}")
 
-spela_igen = "Y"
+spela_igen = "J"
 
-while spela_igen.upper() == "Y":
-    forsok = 7
+while spela_igen.upper() == "J":
+    försök = 7
     tal = random.randint(1, 100)
     gissning = 0
 
-    while forsok > 0 and gissning != tal:
-        gissning = int(input("Gissa ett tal (1-100): "))
-        forsok = forsok - 1
+    while försök > 0 and gissning != tal:
+        try:
+            gissning = int(input("Gissa ett tal (1-100): "))
+        except ValueError:
+            print(f"{RED}Endast siffror!{DEFAULT}")
+            continue
+
+        försök = försök - 1
 
         if gissning == tal:
-            print(f"{GREEN}Rätt gissat, bra!{DEFAULT}")
+            print(f"{GREEN}Rätt gissat, bra jobbat!{DEFAULT}")
         elif gissning < tal:
             print(f"{RED}Fel! För lågt!{DEFAULT}")
         else:
             print(f"{RED}Fel! För högt!{DEFAULT}")
 
-        print(f"{YELLOW}Du har {forsok} försök kvar.{DEFAULT}")
+        print(f"{YELLOW}Du har {försök} försök kvar.{DEFAULT}")
 
-    if forsok == 0 and gissning != tal:
+    if försök == 0 and gissning != tal:
         print(f"{RED}Slut på försök! Talet var {tal}.{DEFAULT}")
 
-    spela_igen = input("Vill du köra om? (Y/N): ")
+    spela_igen = input(f"{CYAN}Vill du spela igen? (J/N): ")
